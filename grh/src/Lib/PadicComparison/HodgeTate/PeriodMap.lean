@@ -243,8 +243,8 @@ lemma exists_period_map [Algebra ℤ_[p] S] [IsScalarTower ℤ_[p] Ainf S] [IsSc
     -- which applies since `p ∣ ξ` in `S`.
     obtain ⟨h_geo, -, h_prim⟩ :=
       finite_and_primitive_comparison Ω (isAcyclicOnPerfect_almostCoeff hS.pFlat_smul_eq_zero) Y
-    have h_pts : HasFlatBaseChange (freeAb (testPoints Y)) := by
-      apply (isAffinelyCovered_algPointsOf (ι := algFunctor) (fun c ↦ c.isTest.isComparableRing)
+    have h_pts : HasFlatBaseChange (freeAb (testPoints Y)) :=
+      (isAffinelyCovered_algPointsOf (ι := algFunctor) (fun c ↦ c.isTest.isComparableRing)
         Y).hasFlatBaseChange
     exact (hγ_bij h_geo h_pts finite_padic_cohomology (h_prim he) n).comp
       ((h_geo ..).comp (E Y).bijective)
@@ -326,8 +326,8 @@ lemma New.Variety.exists_hasHodgeTateWeight {p h : ℕ} {R : CommRingCat} {E k :
     change J Z' (z • y) = algebraMap k ℂ_[p] (ε z) • J Z' y
     rw [h_scalar, ← (J Z').map_smul, _root_.algebraMap_smul]
   -- `Y` is smooth, so covered by étale charts.
-  have h_den : PairRestrictBijective (restrictAlg E k ⋙ freeAb (algPointsOf E R Y)) := by
-    apply (hasAtlas_algPointsOf d).isChartCovered.pairRestrictBijective
+  have h_den : PairRestrictBijective (restrictAlg E k ⋙ freeAb (algPointsOf E R Y)) :=
+    (hasAtlas_algPointsOf d).isChartCovered.pairRestrictBijective
   obtain ⟨ξ, hξ⟩ : ∃ ξ : H (genericOver ⋙ restrictAlg E k ⋙ freeAb (algPointsOf E R Y))
       genericCoeff (q + h), hodgeTateMap h x.baseChange = restrictToPairs (n := q + h) ξ :=
     h_den.exists_hodgeTateMap_eq h _
@@ -372,8 +372,8 @@ lemma New.Variety.exists_hasHodgeTateWeight {p h : ℕ} {R : CommRingCat} {E k :
     rw [(B W).symm_apply_eq.mpr]
     -- `τ Z'` is that map, typed with the source of `B Z'`, so that unification does not unfold `B`
     let τ (Z' : Over (Spec R)) : freeAb.obj (testPoints.obj Z') ⟶
-        genericOver ⋙ restrictAlg E k ⋙ freeAb (algPointsOf E R Z') := by
-      apply freeAb.map (toGenericPoints k h_compat Z')
+        genericOver ⋙ restrictAlg E k ⋙ freeAb (algPointsOf E R Z') :=
+      freeAb.map (toGenericPoints k h_compat Z')
     refine (map_comp _ (τ Y) ξ).symm.trans (.trans ?_ (map_comp (τ W) _ ξ))
     -- the two composite maps of points agree
     exact congrArg (H.map genericCoeff · (q + h) ξ) hom_ext
