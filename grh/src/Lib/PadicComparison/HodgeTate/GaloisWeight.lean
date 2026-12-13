@@ -61,10 +61,9 @@ lemma PadicTest.genericStructureMap_twist [ThePrime p] (g : Gp p) (c : PadicTest
     (twist g c).genericStructureMap z = c.genericStructureMap (g • z) := by
   -- Ring maps out of the localization `ℂ_[p]` of `OC` at `p` are determined on `OC`.
   have h_eq : (twist g c).genericStructureMap =
-      c.genericStructureMap.comp (toRingHom (Gp p) ℂ_[p] g) := by
-    refine IsLocalization.ringHom_ext (.powers (p : OC)) ?_
-    ext
-    exact (genericStructureMap_coe ..).trans (c.genericStructureMap_coe _).symm
+      c.genericStructureMap.comp (toRingHom (Gp p) ℂ_[p] g) :=
+    IsLocalization.ringHom_ext (.powers (p : OC)) <| RingHom.ext fun _ ↦
+      (genericStructureMap_coe ..).trans (c.genericStructureMap_coe _).symm
   exact RingHom.congr_fun h_eq z
 
 /-- The lift of the `g`-twist of a test `c` to its thickening is `g` followed by the lift for `c`:
