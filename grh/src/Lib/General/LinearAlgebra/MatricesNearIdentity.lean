@@ -309,7 +309,7 @@ lemma pos_of_mem_spectrum_add_star (h_near : ‖X - 1‖ < 1) {x : ℝ}
   -- For real `x ≤ 0`, up to the factor `x - 2` the matrix `x - (X + star X)` is `1 - W` with
   -- `‖W‖ < 2 / (2 - x) ≤ 1`, hence invertible.
   by_contra! h_nonpos
-  have h_pos : 0 < 2 - x := by linarith
+  have h_pos : 0 < 2 - x := sub_pos.mpr (h_nonpos.trans_lt zero_lt_two)
   let W : Matrix n n ℂ := (2 - x)⁻¹ • (1 - X - star (X - 1))
   have hW : ‖W‖ < 1 := by
     rw [norm_smul_of_nonneg (inv_pos.2 h_pos).le, inv_mul_lt_one₀ h_pos]
@@ -319,7 +319,7 @@ lemma pos_of_mem_spectrum_add_star (h_near : ‖X - 1‖ < 1) {x : ℝ}
     simp only [W, Algebra.algebraMap_eq_smul_one, star_sub, star_one]
     match_scalars <;> field
   rw [spectrum.mem_iff, h_eq] at hx
-  exact hx ((isUnit_one_sub_of_norm_lt_one hW).smul (Units.mk0 (x - 2) (by linarith)))
+  exact hx ((isUnit_one_sub_of_norm_lt_one hW).smul (Units.mk0 (x - 2) (sub_ne_zero.mpr (h_nonpos.trans_lt zero_lt_two).ne)))
 
 /-- A matrix `X` at Hilbert–Schmidt distance less than `1` from the identity is accretive, that is,
 `X + Xᴴ` is positive definite. -/
