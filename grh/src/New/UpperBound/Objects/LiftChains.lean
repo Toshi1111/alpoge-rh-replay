@@ -270,9 +270,9 @@ theorem IsJointlyInvariant.sum_chain_eq_sum_kernelProduct
     let L' (x : X) : (WeylIndex (n j) κ → ℂ) →ₗ[ℂ] M :=
       L x ∘ₗ (k j).jetMap ((k j).ω (r.out, g (j + 1)) (Φ x j))
     have h_inv' : IsJointlyInvariant k j s L' Φ := fun a ha β ↦ by
-      simpa [L', hT, ha, Prod.mk_one_one] using h_inv a (fun i hi ↦ ha i (by omega)) (T r.out β)
+      simpa [L', hT, ha, Prod.mk_one_one] using h_inv a (fun i hi ↦ ha i (Nat.le_of_succ_le hi)) (T r.out β)
     simpa [F, integrand, L', kernelProduct, classPoints, compUpTo] using
-      ih h_inv' (fun i hi ↦ h_free i (by omega)) (Function.update g j r.out)
+      ih h_inv' (fun i hi ↦ h_free i (Nat.lt_succ_of_lt hi)) (Function.update g j r.out)
 
 omit [∀ j, IsLevel (K j)] in
 /-- Let `P j g v` be a property of a point `g` of the group of stage `j` and a vector `v` of the
@@ -288,7 +288,7 @@ lemma kernelProduct_induction (P : ∀ j : ℕ, Gf E (n j) → (WeylIndex (n j) 
     P m (g m) (kernelProduct k Φ φ g m) := by
   induction m with
   | zero => exact h_base (g 0)
-  | succ j ih => exact h_step j j.lt_succ_self _ _ _ (ih fun i hi ↦ h_step i (by omega))
+  | succ j ih => exact h_step j j.lt_succ_self _ _ _ (ih fun i hi ↦ h_step i (Nat.lt_succ_of_lt hi))
 
 omit [∀ j, IsLevel (K j)] in
 /-- Let `size j g v` be a size of a vector `v` of the Weyl module of stage `j` at a point `g`, and
