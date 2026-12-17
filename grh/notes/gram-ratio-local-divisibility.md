@@ -3,7 +3,8 @@
 How much divisibility can a single twist contribute at a prime $p$?
 The square in the Hecke product and the dimension in the comparison
 identity multiply the gain. Two denominators can absorb it. This note
-tracks both and gives a conditional test at one place.
+tracks both and gives a conditional test at one place. It then uses
+ranks of moment matrices to select one twist at several places.
 
 ## Where the exponent comes from
 
@@ -95,3 +96,71 @@ The factorization alone gives no twist satisfying the two local
 hypotheses with $ed>k+v$. Even a witness at one place leaves open
 simultaneous control of the auxiliary ratios at all required places
 and the total gain across primes.
+
+## Selecting one twist at finitely many places
+
+Fix a nonempty finite set of places $s=(p,J,e,k)$, each satisfying
+$ed>k+v_p(n)$. Use the **same** list of $K$ candidate twists at every
+place. Write $Q_i,C_i,R_i,Y_i$ for the quantities above for candidate
+$i$. The following test allows the Hecke and compression calculations
+to use different weights and different evaluation points.
+
+Work first at one place. For each candidate choose algebraic integers
+$a_i,h_i,w_i$ satisfying
+
+$$
+h_i=a_i p^e R_i^{-2}, \qquad w_i p^k C_i\in\mathcal O.
+$$
+
+These choices may vary with the place. In the residue field
+$\mathcal O/J$, use weights $c_i=\overline{Q_i h_i}$ for the Hecke
+test and $b_i=\overline{w_i}$ for the compression test. If both weights
+are nonzero at index $i$, then $p\nmid Q_i$ and
+
+$$
+R_i^2/p^e=a_i/h_i\in\mathcal O_J,\qquad
+p^k C_i=(w_i p^k C_i)/w_i\in\mathcal O_J.
+$$
+
+The order of clearing denominators matters. If $e>0$ and one already
+has $a_i R_i^{-2}\in\mathcal O$, then $h_i$ vanishes modulo $J$.
+One must allow cancellation with $p^e$ before clearing the denominator.
+
+For weights $c$ and nodes $z$ in the residue field, form the matrix
+
+$$
+H_r(c,z)_{uv}=\sum_{i=1}^K c_i z_i^{u+v},\qquad 0\le u,v<r.
+$$
+
+If $S$ is the support of $c$, this matrix factors as
+$V\operatorname{diag}(c_i)_{i\in S}V^{\mathsf T}$ with
+$V_{ui}=z_i^u$ for $i\in S$. Thus a nonzero determinant forces
+$|S|\ge r$. The rank bound requires no distinctness assumption on the nodes.
+
+**Sufficient condition.** Suppose at each place $s$ there are nodes
+$z,y$ and sizes $r_s,q_s$ with both $\det H_{r_s}(c,z)\ne 0$ and
+$\det H_{q_s}(b,y)\ne 0$. If
+
+$$
+\sum_s \big((K-r_s)+(K-q_s)\big)<K,
+$$
+
+then one nontrivial twist satisfies both local bounds at every
+specified place.
+
+Indeed, the two tests at $s$ exclude at most $K-r_s$ and $K-q_s$
+indices respectively. Their union over all places misses an index $i$.
+For that index the local calculation above gives $Y_i/p\in\mathcal O_J$
+at every place. The identity twist has $Y=1$, so it cannot qualify.
+Any one of these places now rules out an integral $b/Y_i^2$ for every
+squarefree positive integer $b$.
+
+The strict inequality is sharp for the counting argument. With two
+candidates at one place, the weight vectors $(1,0)$ and $(0,1)$ over
+$\mathbb F_2$ each give a nonzero determinant of size one, yet their
+supports are disjoint. This example concerns abstract weights only.
+
+The arithmetic question remains open here. One must produce candidates
+and clearing factors for the actual Hecke and compression data that
+give nonzero determinants of sufficient sizes. The test alone also
+gives no bound on the total gain needed for a global construction.
